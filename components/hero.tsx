@@ -38,7 +38,7 @@ export function Hero() {
         <circle cx="1200" cy="430" r="4" fill="var(--accent)" opacity="0.45" />
       </svg>
 
-      <div className="relative mx-auto grid min-h-svh max-w-6xl items-center gap-16 px-6 pb-28 pt-32 md:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+      <div className="relative mx-auto grid min-h-svh max-w-6xl items-center gap-16 px-6 pb-28 pt-32 md:px-10 lg:pl-spine lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div>
           <motion.p {...up(0)} className="telemetry mb-5 text-accent">
             mission.00 — {profile.location}
@@ -100,7 +100,7 @@ export function Hero() {
             <motion.div
               key={s.label}
               {...up(0.45 + i * 0.07)}
-              className="border-b border-line px-6 py-7 odd:border-r md:px-10 lg:border-b-0 lg:border-r lg:last:border-r-0"
+              className="border-b border-line px-6 py-7 odd:border-r md:px-10 lg:border-b-0 lg:border-r lg:last:border-r-0 lg:first:pl-spine"
             >
               <p className="font-display text-3xl font-semibold md:text-4xl">
                 <Counter

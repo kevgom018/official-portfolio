@@ -4,7 +4,7 @@ import { awards } from "@/lib/data";
 export function Awards() {
   return (
     <section aria-label="Awards" className="border-y border-line bg-surface/60">
-      <div className="mx-auto max-w-6xl px-6 md:px-10">
+      <div className="mx-auto max-w-6xl px-6 md:px-10 lg:pl-spine">
         <Reveal>
           <p className="telemetry pt-10 text-gold">mission outcomes — podium finishes</p>
         </Reveal>

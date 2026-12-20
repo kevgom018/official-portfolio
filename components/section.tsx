@@ -17,7 +17,7 @@ export function Section({
 }) {
   return (
     <section id={id} className={`scroll-mt-24 ${className}`}>
-      <div className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32">
+      <div className="mx-auto max-w-6xl px-6 py-24 md:px-10 md:py-32 lg:pl-spine">
         <Reveal>
           <div className="mb-12 md:mb-16">
             <p className="telemetry mb-3 text-accent">

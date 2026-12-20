@@ -13,19 +13,19 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/kevin-g%C3%B3mez-31222b1a7",
   thesis: "I build things that drive themselves.",
   intro:
-    "Software engineering student at UPR Mayagüez crafting autonomous robots, agentic AI systems, and full-stack products — with a national robotics title to show for it.",
+    "Software engineering student at UPR Mayagüez crafting autonomous robots, agentic AI systems, defense software, and full-stack products — with a national robotics title to show for it.",
 };
 
 export const about = {
   paragraphs: [
     "My favorite moment in engineering is letting go: the instant a robot, an agent, or a script takes over and executes on its own. I've chased that moment across autonomous robotics, machine learning, and full-stack development — from motion-profiled drivetrains to RAG pipelines to apps people use every day.",
-    "As co-captain and software lead of AON Robotics, I led a 20-person team to a national championship. As an AI/ML intern, I built evaluation frameworks for agentic systems. In between, I ship web and mobile products for real clients and keep a 4.00 in my major. I'm looking for an internship where precision and curiosity are the job description.",
+    "As co-captain and software lead of AON Robotics, I led a 20-person team to a national championship. At L3Harris, I worked on ground-to-aircraft defense software and led a DevSecOps tool bridging Jira and GitLab. As an AI/ML intern, I built evaluation frameworks for agentic systems. In between, I've shipped web and mobile products for real clients and kept a 4.00 in my major. I'm looking for an internship where precision and curiosity are the job description.",
   ],
   education: {
     degree: "B.S. Software Engineering",
     school: "University of Puerto Rico, Mayagüez",
-    period: "Aug 2023 — Dec 2027 (expected)",
-    gpa: "3.92 cumulative · 4.00 major",
+    period: "Aug 2023 — May 2028 (expected)",
+    gpa: "3.94 cumulative · 4.00 major",
     memberships: [
       "IEEE Computer Society",
       "Cypher++ competitive programming team",
@@ -47,7 +47,12 @@ export const stats: Stat[] = [
   { value: 4, decimals: 2, label: "major GPA at UPR Mayagüez" },
   { value: 11, suffix: "/12", label: "autonomous wins — 2026 national title" },
   { value: 20, label: "engineers led as robotics co-captain" },
-  { value: 90, prefix: "~", suffix: "%", label: "navigation error cut with LiDAR + vision" },
+  {
+    value: 90,
+    prefix: "~",
+    suffix: "%",
+    label: "navigation error cut with LiDAR + vision",
+  },
 ];
 
 export type Mission = {
@@ -62,11 +67,37 @@ export type Mission = {
 
 export const missions: Mission[] = [
   {
+    org: "L3Harris Technologies",
+    role: "Software engineering intern",
+    period: "Jun 2026 — Dec 2026",
+    location: "Greenville, TX",
+    status: "active",
+    bullets: [
+      "Maintained several ground-to-aircraft software systems for defense applications, working in Linux environments on self-hosted Jira, GitLab, Jenkins, and JFrog.",
+      "Led development of a DevSecOps automation tool (Python, Flask, REST APIs) that bridges Jira and GitLab, keeping project management and version control in sync.",
+      "Ran static and dependency vulnerability scanning, triage, and remediation with Black Duck Coverity across large, multi-team codebases.",
+      "Obtained a DoD Secret clearance to carry out ~90% of required duties across classified platforms and software.",
+    ],
+    tags: ["Python", "Flask", "DevSecOps", "Linux", "Coverity"],
+  },
+  {
+    org: "Persistent Technology Inc.",
+    role: "AI / ML intern",
+    period: "Jun 2025 — Jul 2025",
+    location: "Alexandria, VA",
+    status: "complete",
+    bullets: [
+      "Collaborated on an agentic system performing retrieval-augmented generation, built on Microsoft Autogen.",
+      "Led development of the evaluation framework for the NLP RAG system using DeepEval, Azure OpenAI, Ollama, and vLLM.",
+    ],
+    tags: ["Autogen", "DeepEval", "Azure OpenAI", "vLLM", "RAG"],
+  },
+  {
     org: "AON Robotics",
     role: "Co-captain · Software lead",
-    period: "Jan 2024 — present",
+    period: "Jan 2024 — May 2026",
     location: "Mayagüez, PR",
-    status: "active",
+    status: "complete",
     bullets: [
       "Led a 20-person team through two full robot builds to a National Champions Award and an Excellence Award.",
       "Designed the motion-profiling algorithm behind smooth, swift autonomous navigation.",
@@ -76,28 +107,16 @@ export const missions: Mission[] = [
     tags: ["C/C++", "Motion profiling", "PID", "LiDAR", "Computer vision"],
   },
   {
-    org: "MiUni LLC",
+    org: "FT Innovations LLC",
     role: "Mobile app developer",
-    period: "Aug 2025 — present",
+    period: "Aug 2025 — May 2026",
     location: "Mayagüez, PR",
-    status: "active",
+    status: "complete",
     bullets: [
-      "Building mobile apps across diverse industries, including a tutoring feature for the MiUni app.",
+      "Built mobile apps across diverse industries, including a tutoring feature for the MiUni app.",
       "Shipped an iOS + Android app that connects users with freelancers, built on Flutter, Firebase, and the Gemini API.",
     ],
     tags: ["Flutter", "Dart", "Firebase", "Gemini API"],
-  },
-  {
-    org: "Persistent Technology Inc.",
-    role: "AI / ML intern",
-    period: "Jun 2025 — Jul 2025",
-    location: "Virginia, USA",
-    status: "complete",
-    bullets: [
-      "Collaborated on an agentic system performing retrieval-augmented generation, built on Microsoft Autogen.",
-      "Led development of the evaluation framework for the NLP RAG system using DeepEval, Azure OpenAI, Ollama, and vLLM.",
-    ],
-    tags: ["Autogen", "DeepEval", "Azure OpenAI", "vLLM", "RAG"],
   },
   {
     org: "UPRM Asuntos Académicos",
@@ -135,6 +154,7 @@ export type Project = {
   featured?: boolean;
 };
 
+// TODO: add the specific GitHub link for each project once the repo URLs are finalized.
 export const projects: Project[] = [
   {
     name: "Blue Drop",
@@ -151,7 +171,7 @@ export const projects: Project[] = [
     tagline: "Clients and freelancers, connected",
     description:
       "An iOS + Android app matching users with freelancers, with AI features powered by the Gemini API.",
-    role: "Mobile developer, MiUni LLC",
+    role: "Mobile developer, FT Innovations",
     status: "deployed",
     tags: ["Flutter", "Firebase", "Gemini API"],
   },
@@ -232,16 +252,30 @@ export const systems = [
     items: [
       "Flutter",
       "Laravel",
+      "Flask",
+      "REST APIs",
       "MySQL",
       "Firebase",
       "WordPress",
       "HTML & CSS",
       "Selenium",
-      "Git & GitHub",
     ],
   },
   {
     id: "sys.05",
+    title: "DevSecOps & tooling",
+    items: [
+      "Linux",
+      "Git & GitHub",
+      "GitLab",
+      "Jenkins",
+      "JFrog",
+      "Jira",
+      "Coverity",
+    ],
+  },
+  {
+    id: "sys.06",
     title: "Leadership & communication",
     items: [
       "Team leadership",
