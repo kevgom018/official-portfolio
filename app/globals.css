@@ -108,8 +108,6 @@ body {
   border: 2px solid var(--bg);
 }
 
-/* TODO: customize the automatic browser scrollbar styling and refine the automatic scroll bar behavior. */
-
 .skip-link {
   position: fixed;
   top: -100%;

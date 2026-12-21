@@ -1,13 +1,22 @@
 import { Section } from "./section";
 import { Reveal } from "./reveal";
-import { missions } from "@/lib/data";
+import { missionAnchor, missions } from "@/lib/data";
 
 export function Experience() {
   return (
-    <Section id="missions" index="02" label="experience" title="Where I've worked">
+    <Section
+      id="missions"
+      index="02"
+      label="experience"
+      title="Where I've worked"
+    >
       <ol className="relative space-y-16 border-l border-line pl-8 md:pl-12">
         {missions.map((m, i) => (
-          <li key={m.org} className="relative">
+          <li
+            key={m.org}
+            id={missionAnchor(m.org)}
+            className="relative scroll-mt-24"
+          >
             <span
               aria-hidden="true"
               className={`absolute -left-[37px] top-2 h-2.5 w-2.5 rounded-full border-2 border-accent md:-left-[53px] ${
@@ -44,7 +53,10 @@ export function Experience() {
                   }`}
                 >
                   {m.status === "active" && (
-                    <span className="relative flex h-1.5 w-1.5" aria-hidden="true">
+                    <span
+                      className="relative flex h-1.5 w-1.5"
+                      aria-hidden="true"
+                    >
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
                       <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                     </span>

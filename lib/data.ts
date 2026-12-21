@@ -48,7 +48,11 @@ export type Stat = {
 
 export const stats: Stat[] = [
   { value: 4, decimals: 2, label: "major GPA at UPR Mayagüez" },
-  { value: 11, suffix: "/12", label: "autonomous rounds won at the 2026 national championship" },
+  {
+    value: 11,
+    suffix: "/12",
+    label: "autonomous rounds won at the 2026 national championship",
+  },
   { value: 20, label: "engineers led as robotics co-captain" },
   {
     value: 90,
@@ -170,7 +174,7 @@ export const projects: Project[] = [
     name: "AON Robotics autonomy code",
     tagline: "Autonomous navigation for VEX U robots",
     description:
-    "Motion profiling, PID control, GPS, and a LiDAR + camera setup that let the robot find objects and correct its path. At the January 2026 Puerto Rico championship it won 11 of 12 autonomous rounds.",
+      "Motion profiling, PID control, GPS, and a LiDAR + camera setup that let the robot find objects and correct its path. At the January 2026 Puerto Rico championship it won 11 of 12 autonomous rounds.",
     role: "Software lead, AON Robotics",
     status: "champion",
     tags: ["C/C++", "LiDAR", "Computer vision", "PID"],
@@ -190,7 +194,7 @@ export const projects: Project[] = [
     name: "Freelancer marketplace",
     tagline: "Mobile app for hiring freelancers",
     description:
-    "An iOS and Android app that connects people with freelancers, built with Flutter and Firebase. It uses the Gemini API for its AI features.",
+      "An iOS and Android app that connects people with freelancers, built with Flutter and Firebase. It uses the Gemini API for its AI features.",
     role: "Mobile developer, FT Innovations",
     status: "deployed",
     tags: ["Flutter", "Firebase", "Gemini API"],
@@ -227,10 +231,23 @@ export const projects: Project[] = [
   },
 ];
 
-export const systems = [
+export type System = {
+  id: string;
+  title: string;
+  items: string[];
+  /**
+   * Where these were used: each entry is a project `name` or a mission `org`
+   * exactly as written above. Shown as "used in" links on the skill card; a
+   * name that doesn't match fails the build (see resolveWork).
+   */
+  usedIn?: string[];
+};
+
+export const systems: System[] = [
   {
     id: "sys.01",
     title: "Autonomy & robotics",
+    usedIn: ["AON Robotics autonomy code", "EMG prosthetic hand"],
     items: [
       "Motion profiling",
       "PID control",
@@ -243,6 +260,7 @@ export const systems = [
   {
     id: "sys.02",
     title: "AI / machine learning",
+    usedIn: ["Persistent Technology Inc.", "EMG prosthetic hand", "Blue Drop"],
     items: [
       "Autogen",
       "RAG systems",
@@ -262,6 +280,13 @@ export const systems = [
   {
     id: "sys.04",
     title: "Web & mobile",
+    usedIn: [
+      "Freelancer marketplace",
+      "Campus safety platform",
+      "Syllabus finder",
+      "L3Harris Technologies",
+      "Blue Drop",
+    ],
     items: [
       "Flutter",
       "Laravel",
@@ -277,6 +302,7 @@ export const systems = [
   {
     id: "sys.05",
     title: "DevSecOps & tooling",
+    usedIn: ["L3Harris Technologies"],
     items: [
       "Linux",
       "Git & GitHub",
@@ -290,6 +316,7 @@ export const systems = [
   {
     id: "sys.06",
     title: "Leadership & communication",
+    usedIn: ["AON Robotics"],
     items: [
       "Team leadership",
       "Public speaking",
@@ -329,6 +356,43 @@ export const awards = [
     detail: "mathematics",
   },
 ];
+
+// ---------------------------------------------------------------------------
+// In-page anchors for individual projects and roles (used by skills "used in").
+
+const slug = (s: string) =>
+  s
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+export const projectAnchor = (name: string) => `project-${slug(name)}`;
+export const missionAnchor = (org: string) => `work-${slug(org)}`;
+
+export type WorkLink = {
+  label: string;
+  href: string;
+  kind: "project" | "experience";
+};
+
+/** Turns a `usedIn` name into a link to that project card or experience entry. */
+export function resolveWork(name: string): WorkLink {
+  const project = projects.find((p) => p.name === name);
+  if (project)
+    return { label: name, href: `/#${projectAnchor(name)}`, kind: "project" };
+  const mission = missions.find((m) => m.org === name);
+  if (mission)
+    return {
+      label: name,
+      href: `/#${missionAnchor(name)}`,
+      kind: "experience",
+    };
+  throw new Error(
+    `usedIn: "${name}" doesn't match any project name or mission org in lib/data.ts`,
+  );
+}
 
 export const waypoints = [
   { id: "about", index: "01", label: "About" },

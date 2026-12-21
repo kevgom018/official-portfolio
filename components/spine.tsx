@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { waypoints } from "@/lib/data";
+import {
+  activeIndexAt,
+  measureStops,
+  watchScrollAndLayout,
+} from "@/lib/waypoint-stops";
 
 type Geometry = {
   /** Scroll offset at which each waypoint is reached — where a click lands. */
@@ -17,11 +16,7 @@ type Geometry = {
   dots: number[];
 };
 
-// A click is "on" a waypoint once scroll is within this many px of its stop.
-const ARRIVAL_TOLERANCE = 2;
-
 export function Spine() {
-  const { scrollY } = useScroll();
   const railRef = useRef<HTMLDivElement>(null);
   const dotRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const rawY = useMotionValue(0);
@@ -36,27 +31,9 @@ export function Spine() {
   useEffect(() => {
     let geometry: Geometry | null = null;
 
-    // Mirror Lenis' anchor math (element top − scroll-margin − scroll-padding,
-    // clamped to the scrollable range) so each stop is exactly where a click
-    // on that dot ends up.
     const measure = () => {
       const rail = railRef.current;
       if (!rail) return;
-      const root = document.documentElement;
-      const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
-      const scrollPadding =
-        Number.parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-
-      const stops = waypoints.map((w) => {
-        const el = document.getElementById(w.id);
-        if (!el) return maxScroll;
-        const margin =
-          Number.parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
-        const top =
-          el.getBoundingClientRect().top + window.scrollY - margin - scrollPadding;
-        return Math.min(Math.max(top, 0), maxScroll);
-      });
-
       const railRect = rail.getBoundingClientRect();
       const dots = waypoints.map((_, i) => {
         const dot = dotRefs.current[i];
@@ -64,9 +41,8 @@ export function Spine() {
         const r = dot.getBoundingClientRect();
         return r.top + r.height / 2 - railRect.top;
       });
-
       railHeight.set(railRect.height);
-      geometry = { stops, dots };
+      geometry = { stops: measureStops(), dots };
     };
 
     // Piecewise-linear map from scroll offset to rail position: the marker
@@ -90,32 +66,11 @@ export function Spine() {
         pos = dots[i] + t * (dots[i + 1] - dots[i]);
       }
       rawY.set(pos);
-
-      let current = -1;
-      for (let i = 0; i <= last; i++) {
-        if (y >= stops[i] - ARRIVAL_TOLERANCE) current = i;
-      }
-      setActive(current);
+      setActive(activeIndexAt(stops, y));
     };
 
-    const refresh = () => {
-      measure();
-      update();
-    };
-
-    refresh();
-    const unsubscribe = scrollY.on("change", update);
-    const ro = new ResizeObserver(refresh);
-    ro.observe(document.body);
-    window.addEventListener("resize", refresh);
-    document.fonts?.ready.then(refresh);
-
-    return () => {
-      unsubscribe();
-      ro.disconnect();
-      window.removeEventListener("resize", refresh);
-    };
-  }, [scrollY, rawY, railHeight]);
+    return watchScrollAndLayout(measure, update);
+  }, [rawY, railHeight]);
 
   return (
     <nav

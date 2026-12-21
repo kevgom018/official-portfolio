@@ -1,6 +1,6 @@
 import { Section } from "./section";
 import { Reveal } from "./reveal";
-import { projects } from "@/lib/data";
+import { projectAnchor, projects } from "@/lib/data";
 
 export function Projects() {
   return (
@@ -22,7 +22,8 @@ export function Projects() {
             >
               {/* Hover lift/highlight only on cards that actually go somewhere. */}
               <article
-                className={`group relative h-full overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-all duration-300 ${
+                id={projectAnchor(p.name)}
+                className={`group relative h-full scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-all duration-300 ${
                   href
                     ? "hover:-translate-y-1 hover:border-accent/50 has-[a:focus-visible]:-translate-y-1 has-[a:focus-visible]:border-accent"
                     : ""

@@ -2,11 +2,15 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { ThemeToggle } from "./theme-toggle";
 import { waypoints } from "@/lib/data";
+import { useActiveWaypoint } from "@/lib/waypoint-stops";
 
 export function Nav() {
   const [scrolled, setScrolled] = useState(false);
+  const active = useActiveWaypoint();
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -36,13 +40,30 @@ export function Nav() {
         </Link>
 
         <div className="hidden items-center gap-7 md:flex">
-          {waypoints.map((w) => (
+          {waypoints.map((w, i) => (
             <a
               key={w.id}
               href={`/#${w.id}`}
-              className="telemetry text-fg3 transition-colors hover:text-fg"
+              aria-current={active === i ? "location" : undefined}
+              className={`telemetry relative py-2 transition-colors duration-300 ${
+                active === i ? "text-fg" : "text-fg3 hover:text-fg"
+              }`}
             >
               <span className="text-accent">{w.index}</span> {w.label}
+              {active === i && (
+                // One shared underline that slides between items (layoutId).
+                // right-[0.18em] trims the trailing letter-spacing.
+                <motion.span
+                  layoutId="nav-active"
+                  aria-hidden="true"
+                  className="absolute bottom-0 left-0 right-[0.18em] h-px bg-accent"
+                  transition={
+                    reducedMotion
+                      ? { duration: 0 }
+                      : { type: "spring", stiffness: 380, damping: 34 }
+                  }
+                />
+              )}
             </a>
           ))}
         </div>
