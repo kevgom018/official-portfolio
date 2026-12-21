@@ -158,38 +158,24 @@ export type Project = {
   status: "in development" | "deployed" | "champion";
   tags: string[];
   featured?: boolean;
+  /** Source repo. Leave out for private or client code. */
+  github?: string;
+  /** Live site, store listing, or demo. */
+  url?: string;
 };
 
-// TODO: add the specific GitHub link for each project once the repo URLs are finalized.
+// Cards show a "GitHub" and/or "Live" link when github/url are set.
 export const projects: Project[] = [
-  {
-    name: "Blue Drop",
-    tagline: "A university student planner that organizes itself",
-    description:
-      "A personal project I've been working on since 2024. A Selenium script reads a student's email and Moodle, pulls out homework, exams, and meetings, and orders them by due date and how much work they look like. Still in progress.",
-    role: "Creator · Lead developer",
-    status: "in development",
-    tags: ["Python", "Selenium", "AI"],
-    featured: true,
-  },
-  {
-    name: "Freelancer marketplace",
-    tagline: "Mobile app for hiring freelancers",
-    description:
-      "An iOS and Android app that connects people with freelancers, built with Flutter and Firebase. It uses the Gemini API for its AI features.",
-    role: "Mobile developer, FT Innovations",
-    status: "deployed",
-    tags: ["Flutter", "Firebase", "Gemini API"],
-  },
   {
     name: "AON Robotics autonomy code",
     tagline: "Autonomous navigation for VEX U robots",
     description:
-      "Motion profiling, PID control, GPS, and a LiDAR + camera setup that let the robot find objects and correct its path. At the January 2026 Puerto Rico championship it won 11 of 12 autonomous rounds.",
+    "Motion profiling, PID control, GPS, and a LiDAR + camera setup that let the robot find objects and correct its path. At the January 2026 Puerto Rico championship it won 11 of 12 autonomous rounds.",
     role: "Software lead, AON Robotics",
     status: "champion",
     tags: ["C/C++", "LiDAR", "Computer vision", "PID"],
     featured: true,
+    github: "https://github.com/AON-Robotics/Push-Back",
   },
   {
     name: "EMG prosthetic hand",
@@ -199,6 +185,27 @@ export const projects: Project[] = [
     role: "Junior programmer, ProtheX",
     status: "deployed",
     tags: ["Python", "LiteRT", "Raspberry Pi"],
+  },
+  {
+    name: "Freelancer marketplace",
+    tagline: "Mobile app for hiring freelancers",
+    description:
+    "An iOS and Android app that connects people with freelancers, built with Flutter and Firebase. It uses the Gemini API for its AI features.",
+    role: "Mobile developer, FT Innovations",
+    status: "deployed",
+    tags: ["Flutter", "Firebase", "Gemini API"],
+    github: "https://github.com/kevgom018/miuni_entrance_project",
+  },
+  {
+    name: "Blue Drop",
+    tagline: "A university student planner that organizes itself",
+    description:
+      "A personal project I've been working on since 2024. A Selenium script reads a student's email and Moodle, pulls out homework, exams, and meetings, and orders them by due date and how much work they look like. Still in progress.",
+    role: "Creator · Lead developer",
+    status: "in development",
+    tags: ["Python", "Selenium", "AI"],
+    featured: true,
+    // TODO: add github once kevgom018/Christian-Kevin-Organizer is cleaned up and renamed.
   },
   {
     name: "Campus safety platform",

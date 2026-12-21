@@ -43,6 +43,32 @@ export function Projects() {
                   </li>
                 ))}
               </ul>
+              {(p.github || p.url) && (
+                <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 border-t border-line pt-4">
+                  {p.github && (
+                    <a
+                      href={p.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${p.name} on GitHub`}
+                      className="telemetry text-fg2 transition-colors hover:text-accent"
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
+                  {p.url && (
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`${p.name}, live`}
+                      className="telemetry text-fg2 transition-colors hover:text-accent"
+                    >
+                      Live ↗
+                    </a>
+                  )}
+                </div>
+              )}
               <span
                 aria-hidden="true"
                 className="absolute bottom-0 left-0 h-px w-0 bg-accent transition-all duration-500 group-hover:w-full"
