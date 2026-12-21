@@ -4,7 +4,7 @@ import { projects } from "@/lib/data";
 
 export function Projects() {
   return (
-    <Section id="projects" index="03" label="what i've built" title="Selected builds">
+    <Section id="projects" index="03" label="projects" title="Things I've worked on">
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((p, i) => (
           <Reveal

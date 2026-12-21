@@ -6,7 +6,7 @@ export function Awards() {
     <section aria-label="Awards" className="border-y border-line bg-surface/60">
       <div className="mx-auto max-w-6xl px-6 md:px-10 lg:pl-spine">
         <Reveal>
-          <p className="telemetry pt-10 text-gold">mission outcomes — podium finishes</p>
+          <p className="telemetry pt-10 text-gold">competitions</p>
         </Reveal>
         <div className="grid grid-cols-1 gap-x-10 pb-10 pt-2 sm:grid-cols-2 lg:grid-cols-4">
           {awards.map((a, i) => (

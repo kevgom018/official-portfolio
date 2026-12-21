@@ -1,5 +1,5 @@
 // Single source of truth for all site content.
-// Everything here is sourced from the resume (public/resume.pdf) — keep it that way.
+// Facts come from the resume (public/resume.pdf) or from Kevin directly (About copy, hobbies). Never invent any.
 
 export const profile = {
   name: "Kevin J. Gómez Guzmán",
@@ -11,15 +11,18 @@ export const profile = {
   email: "kevin.gomez6@upr.edu",
   github: "https://github.com/kevgom018",
   linkedin: "https://www.linkedin.com/in/kevin-g%C3%B3mez-31222b1a7",
-  thesis: "I build things that drive themselves.",
+  thesis: "Software engineering student building things that run themselves.",
   intro:
-    "Software engineering student at UPR Mayagüez crafting autonomous robots, agentic AI systems, defense software, and full-stack products — with a national robotics title to show for it.",
+    "Focused on robotics and artificial intelligence, plus web and mobile apps when someone needs one. I'm from Puerto Rico, studying at UPR Mayagüez, and I'm looking for my next internship.",
 };
 
+// Paragraphs support inline links written as [label](https://…).
 export const about = {
   paragraphs: [
-    "My favorite moment in engineering is letting go: the instant a robot, an agent, or a script takes over and executes on its own. I've chased that moment across autonomous robotics, machine learning, and full-stack development — from motion-profiled drivetrains to RAG pipelines to apps people use every day.",
-    "As co-captain and software lead of AON Robotics, I led a 20-person team to a national championship. At L3Harris, I worked on ground-to-aircraft defense software and led a DevSecOps tool bridging Jira and GitLab. As an AI/ML intern, I built evaluation frameworks for agentic systems. In between, I've shipped web and mobile products for real clients and kept a 4.00 in my major. I'm looking for an internship where precision and curiosity are the job description.",
+    "Coming from a family of engineers, engineering always came naturally to me. Then robotics introduced me to many of the challenges and opportunities in the field. This brought up my passion for software specifically, because it's the one that powers those physical systems, and so much more in our world. I think robotics is the most exciting kind of programming there is, and I love seeing something I (or anyone) built come to life in the physical world.",
+    "I spent a little under three years on AON Robotics, our university VEX U team, with the last year as co-captain and software lead, when we won the VEX U Puerto Rico championship in January 2026. A lot of what I learned there wasn't code, but keeping 20 people aligned towards the same goal: to deliver two high-quality competition robots at once. On new teams I try to pick up whatever needs doing next. I ask for help when I don't know much about something, and I'm glad to help others with the parts I do know.",
+    "I've done two internships so far: AI/ML at Persistent Technology in summer of 2025, and software engineering at L3Harris in the second half of 2026. I've also built web and mobile apps for my university and for FT Innovations, a local startup, where I worked on the [MiUni](https://www.miunipr.com/) app for college students. Next I'm looking for work in robotics, AI, or ideally both, on a team where I'll get a chance to learn from the people around me. I'm based in Puerto Rico but happy to relocate.",
+    "Outside of school I like to play any kind of sports with my friends. My favorite way to unwind is heading out to a local river or a nearby beach. I also like to read, and I try to keep up with the latest in robotics and AI.",
   ],
   education: {
     degree: "B.S. Software Engineering",
@@ -45,7 +48,7 @@ export type Stat = {
 
 export const stats: Stat[] = [
   { value: 4, decimals: 2, label: "major GPA at UPR Mayagüez" },
-  { value: 11, suffix: "/12", label: "autonomous wins — 2026 national title" },
+  { value: 11, suffix: "/12", label: "autonomous rounds won at the 2026 national championship" },
   { value: 20, label: "engineers led as robotics co-captain" },
   {
     value: 90,
@@ -61,6 +64,8 @@ export type Mission = {
   period: string;
   location: string;
   status: "active" | "complete";
+  /** Optional link for the organization name. */
+  url?: string;
   bullets: string[];
   tags: string[];
 };
@@ -112,6 +117,7 @@ export const missions: Mission[] = [
     period: "Aug 2025 — May 2026",
     location: "Mayagüez, PR",
     status: "complete",
+    url: "https://www.miunipr.com/",
     bullets: [
       "Built mobile apps across diverse industries, including a tutoring feature for the MiUni app.",
       "Shipped an iOS + Android app that connects users with freelancers, built on Flutter, Firebase, and the Gemini API.",
@@ -158,9 +164,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "Blue Drop",
-    tagline: "An agenda that organizes itself",
+    tagline: "A university student planner that organizes itself",
     description:
-      "A service that builds a student's agenda automatically, ranking work by complexity and due date. A Selenium driver reads email and Moodle to extract homework, tests, and meetings — no manual entry, ever.",
+      "A personal project I've been working on since 2024. A Selenium script reads a student's email and Moodle, pulls out homework, exams, and meetings, and orders them by due date and how much work they look like. Still in progress.",
     role: "Creator · Lead developer",
     status: "in development",
     tags: ["Python", "Selenium", "AI"],
@@ -168,18 +174,18 @@ export const projects: Project[] = [
   },
   {
     name: "Freelancer marketplace",
-    tagline: "Clients and freelancers, connected",
+    tagline: "Mobile app for hiring freelancers",
     description:
-      "An iOS + Android app matching users with freelancers, with AI features powered by the Gemini API.",
+      "An iOS and Android app that connects people with freelancers, built with Flutter and Firebase. It uses the Gemini API for its AI features.",
     role: "Mobile developer, FT Innovations",
     status: "deployed",
     tags: ["Flutter", "Firebase", "Gemini API"],
   },
   {
-    name: "Championship autonomy stack",
-    tagline: "The software that won nationals",
+    name: "AON Robotics autonomy code",
+    tagline: "Autonomous navigation for VEX U robots",
     description:
-      "Motion profiling, PID control, GPS fusion, and a LiDAR + vision pipeline — the autonomy system behind 11 of 12 autonomous wins at the VEX U Puerto Rico National Championship.",
+      "Motion profiling, PID control, GPS, and a LiDAR + camera setup that let the robot find objects and correct its path. At the January 2026 Puerto Rico championship it won 11 of 12 autonomous rounds.",
     role: "Software lead, AON Robotics",
     status: "champion",
     tags: ["C/C++", "LiDAR", "Computer vision", "PID"],
@@ -187,27 +193,27 @@ export const projects: Project[] = [
   },
   {
     name: "EMG prosthetic hand",
-    tagline: "Muscle signals to motion",
+    tagline: "Reading muscle signals to move a prosthetic hand",
     description:
-      "Machine learning on EMG signals lets a prosthetic arm mirror human hand gestures, running fully on a Raspberry Pi.",
+      "Undergraduate research. I trained a linear regression model on EMG signals to recognize hand gestures, then ran it on a Raspberry Pi with LiteRT to control a prosthetic arm.",
     role: "Junior programmer, ProtheX",
     status: "deployed",
     tags: ["Python", "LiteRT", "Raspberry Pi"],
   },
   {
     name: "Campus safety platform",
-    tagline: "Security reports for UPRM",
+    tagline: "Police and security reports for UPRM",
     description:
-      "A web app for police reports and on-campus security, serving the Mayagüez campus community.",
+      "A web app for filing and handling campus police and security reports at UPR Mayagüez.",
     role: "Full-stack developer, UPRM",
     status: "deployed",
     tags: ["PHP", "MySQL", "Web"],
   },
   {
     name: "Syllabus finder",
-    tagline: "Every course syllabus, findable",
+    tagline: "Course syllabus search for UPRM",
     description:
-      "A search tool where students and professors find course syllabi across departments.",
+      "A search tool for students and professors to find course syllabi across departments.",
     role: "Full-stack developer, UPRM",
     status: "deployed",
     tags: ["PHP", "MySQL", "Web"],
@@ -319,8 +325,8 @@ export const awards = [
 
 export const waypoints = [
   { id: "about", index: "01", label: "About" },
-  { id: "missions", index: "02", label: "Missions" },
+  { id: "missions", index: "02", label: "Experience" },
   { id: "projects", index: "03", label: "Projects" },
-  { id: "systems", index: "04", label: "Systems" },
+  { id: "systems", index: "04", label: "Skills" },
   { id: "contact", index: "05", label: "Contact" },
 ] as const;

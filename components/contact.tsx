@@ -34,16 +34,16 @@ export function Contact() {
     <Section
       id="contact"
       index="05"
-      label="open a channel"
-      title="Let's build something autonomous."
+      label="contact"
+      title="Get in touch"
     >
       <div className="grid gap-12 lg:grid-cols-2">
         <Reveal>
           <div>
             <p className="max-w-md text-lg leading-relaxed text-fg2">
-              Looking for an intern who treats software like a championship
-              robot — tuned, tested, and reliable? My inbox is open for
-              internships, collaborations, and robot talk.
+              If you&apos;re looking for someone who genuinely loves what they do,
+              and is always looking to learn more, don&apos;t hesitate to reach out.
+              I&apos;d be happy to help you and your team with whatever you&apos;re working on.
             </p>
             <ul className="mt-10 space-y-5">
               {channels.map((c) => (
@@ -72,7 +72,7 @@ export function Contact() {
             onSubmit={launch}
             className="rounded-2xl border border-line bg-surface p-7"
           >
-            <p className="telemetry mb-5 text-accent">compose transmission</p>
+            <p className="telemetry mb-5 text-accent">send me a message</p>
             <label className="telemetry mb-2 block text-fg3" htmlFor="contact-name">
               name
             </label>
@@ -81,7 +81,7 @@ export function Contact() {
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Ada Lovelace"
+              placeholder="The coolest recruiter ever"
               autoComplete="name"
               className="w-full rounded-lg border border-line bg-bg px-4 py-3 text-sm text-fg outline-none transition-colors placeholder:text-fg3 focus:border-accent"
             />
@@ -97,7 +97,7 @@ export function Contact() {
               rows={5}
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="Kevin — we have an internship with your name on it…"
+              placeholder="Kevin, we have an internship with your name on it…"
               className="w-full resize-y rounded-lg border border-line bg-bg px-4 py-3 text-sm text-fg outline-none transition-colors placeholder:text-fg3 focus:border-accent"
             />
             <button
@@ -107,7 +107,7 @@ export function Contact() {
               Send transmission
             </button>
             <p className="telemetry mt-4 text-center text-fg3">
-              opens your email client — nothing is stored
+              Hope to hear from you soon!
             </p>
           </form>
         </Reveal>

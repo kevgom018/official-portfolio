@@ -1,15 +1,18 @@
 import { Section } from "./section";
 import { Reveal } from "./reveal";
+import { RichText } from "./rich-text";
 import { about } from "@/lib/data";
 
 export function About() {
   return (
-    <Section id="about" index="01" label="who i am" title="Precision is a habit.">
+    <Section id="about" index="01" label="who i am" title="Hi, I'm Kevin.">
       <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]">
         <div className="space-y-6">
           {about.paragraphs.map((p, i) => (
             <Reveal key={i} delay={i * 0.1}>
-              <p className="text-lg leading-relaxed text-fg2">{p}</p>
+              <p className="text-lg leading-relaxed text-fg2">
+                <RichText text={p} />
+              </p>
             </Reveal>
           ))}
         </div>

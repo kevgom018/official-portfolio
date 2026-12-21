@@ -4,7 +4,7 @@ import { missions } from "@/lib/data";
 
 export function Experience() {
   return (
-    <Section id="missions" index="02" label="experience" title="Mission log">
+    <Section id="missions" index="02" label="experience" title="Where I've worked">
       <ol className="relative space-y-16 border-l border-line pl-8 md:pl-12">
         {missions.map((m, i) => (
           <li key={m.org} className="relative">
@@ -17,7 +17,24 @@ export function Experience() {
             <Reveal delay={Math.min(i * 0.06, 0.2)}>
               <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
                 <h3 className="font-display text-2xl font-semibold md:text-3xl">
-                  {m.org}
+                  {m.url ? (
+                    <a
+                      href={m.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group inline-flex items-baseline gap-2 transition-colors hover:text-accent"
+                    >
+                      {m.org}
+                      <span
+                        aria-hidden="true"
+                        className="text-base text-fg3 transition-colors group-hover:text-accent"
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  ) : (
+                    m.org
+                  )}
                 </h3>
                 <span
                   className={`telemetry inline-flex items-center gap-2 rounded-full border px-3 py-1.5 ${

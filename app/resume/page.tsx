@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Resume",
   description:
-    "Resume of Kevin J. Gómez Guzmán — software engineering student, robotics national champion, AI/ML and full-stack developer.",
+    "Resume of Kevin J. Gómez Guzmán, software engineering student , robotics national champion, AI/ML and full-stack developer.",
 };
 
 function DownloadButton({ solid = false }: { solid?: boolean }) {
@@ -53,10 +53,10 @@ function FallbackCard() {
         <path d="M14 2v6h6M9 15h6M9 11h2" />
       </svg>
       <p className="mt-5 font-display text-lg font-semibold">
-        The inline preview isn&apos;t available here
+        The inline preview isn&apos;t available at this size
       </p>
       <p className="mt-2 max-w-xs text-sm text-fg2">
-        Grab the PDF directly — same document, same detail.
+        Grab the PDF directly, same document, same detail.
       </p>
       <div className="mt-6">
         <DownloadButton solid />
@@ -75,7 +75,7 @@ export default function ResumePage() {
             Resume
           </h1>
           <p className="mt-3 max-w-md text-fg2">
-            The full record — education, missions, and awards — in one PDF.
+            My resume as a PDF, just in case you prefer a simpler, less cluttered format.
           </p>
         </div>
         <div className="flex flex-wrap gap-3">
@@ -91,7 +91,7 @@ export default function ResumePage() {
         </div>
       </div>
 
-      <div className="mt-10 hidden overflow-hidden rounded-2xl border border-line md:block">
+      <div className="mt-10 hidden overflow-hidden rounded-2xl border border-line xs:block">
         <object
           data="/resume.pdf"
           type="application/pdf"
@@ -102,7 +102,7 @@ export default function ResumePage() {
         </object>
       </div>
 
-      <div className="mt-10 md:hidden">
+      <div className="mt-10 xs:hidden">
         <FallbackCard />
       </div>
     </main>

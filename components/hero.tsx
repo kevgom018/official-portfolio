@@ -65,13 +65,13 @@ export function Hero() {
               href="#missions"
               className="rounded-full bg-accent px-6 py-3 text-sm font-medium text-bg transition-transform duration-300 hover:-translate-y-0.5"
             >
-              View the missions
+              See my experience
             </a>
             <Link
               href="/resume"
               className="rounded-full border border-line-strong px-6 py-3 text-sm text-fg2 transition-colors hover:border-accent hover:text-accent"
             >
-              Read the resume
+              Resume
             </Link>
           </motion.div>
         </div>

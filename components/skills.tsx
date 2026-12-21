@@ -4,11 +4,11 @@ import { systems } from "@/lib/data";
 
 export function Skills() {
   return (
-    <Section id="systems" index="04" label="capabilities" title="Systems online">
+    <Section id="systems" index="04" label="capabilities" title="What I work with">
       <Reveal>
         <p className="-mt-8 mb-12 max-w-xl text-fg2">
-          No skill bars — percentages on knowledge are made up. These are the
-          systems I operate, grouped the way I actually use them.
+          Some of the systems, technologies, and skills I&apos;ve gained along
+          the way. Grouped by what I&apos;ve actually used them for.
         </p>
       </Reveal>
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

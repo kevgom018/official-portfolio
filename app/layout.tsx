@@ -28,15 +28,15 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   ),
   title: {
-    default: `${profile.shortName} — robotics, AI & full-stack engineer`,
+    default: `${profile.shortName} — software engineering student`,
     template: `%s · ${profile.shortName}`,
   },
   description:
-    "Software engineering student at UPR Mayagüez building autonomous robots, AI systems, and full-stack products. National robotics champion, ICPC Caribbean regional winner.",
+    "Software engineering student at UPR Mayagüez working on robotics, AI, and web and mobile apps.",
   openGraph: {
-    title: `${profile.shortName} — I build things that drive themselves`,
+    title: `${profile.shortName} — software engineering student`,
     description:
-      "Autonomous robotics, agentic AI, and full-stack development. Portfolio of Kevin J. Gómez Guzmán.",
+      "Robotics, AI, and web and mobile apps. Portfolio of Kevin J. Gómez Guzmán.",
     type: "website",
   },
 };

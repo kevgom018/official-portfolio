@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Kevin Gómez — I build things that drive themselves";
+export const alt = "Kevin Gómez — software engineering student";
 
 export default function OgImage() {
   return new ImageResponse(
@@ -36,7 +36,7 @@ export default function OgImage() {
             Kevin Gómez
           </div>
           <div style={{ display: "flex", fontSize: 40, color: "#98a2b3", marginTop: 10 }}>
-            I build things that drive themselves.
+            Software engineering student · robotics, AI, apps
           </div>
         </div>
         <svg width="1056" height="90" viewBox="0 0 1056 90" fill="none">

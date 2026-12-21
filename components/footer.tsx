@@ -8,7 +8,7 @@ export function Footer() {
           © {new Date().getFullYear()} {profile.shortName} — {profile.location}
         </p>
         <p className="telemetry text-fg3">{profile.coordinates}</p>
-        <p className="telemetry text-fg3">designed &amp; built from scratch</p>
+        <p className="telemetry text-fg3">designed &amp; built by me</p>
       </div>
     </footer>
   );
