@@ -53,7 +53,7 @@ function FallbackCard() {
         <path d="M14 2v6h6M9 15h6M9 11h2" />
       </svg>
       <p className="mt-5 font-display text-lg font-semibold">
-        The inline preview isn&apos;t available at this size
+        The inline preview isn&apos;t available at this size, try rotating your device or opening the PDF in a new tab.
       </p>
       <p className="mt-2 max-w-xs text-sm text-fg2">
         Grab the PDF directly, same document, same detail.

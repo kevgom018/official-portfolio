@@ -76,7 +76,7 @@ export function Hero() {
           </motion.div>
         </div>
 
-        <motion.div {...up(0.3)} className="w-full max-w-[420px] justify-self-center pb-6 lg:max-w-none">
+        <motion.div {...up(0.3)} className="w-full max-w-105 justify-self-center pb-6 lg:max-w-none">
           <ParticleField />
         </motion.div>
 
